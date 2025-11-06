@@ -61,6 +61,9 @@ env = Environment(
 
 INDEX_TEMPLATE = env.get_template("index.html.j2")
 
+# Ensure database schema exists when the app is imported by gunicorn
+migrate()
+
 app = Flask(__name__)
 
 
