@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ profile.display_name or profile.username }} | FBI</title>
+    <link rel="stylesheet" href="theme.css" />
+    <meta name="description" content="{{ profile.bio }}" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        {% if profile.avatar %}
+        <img class="avatar" src="{{ profile.avatar }}" alt="avatar" />
+        {% endif %}
+        <h1>{{ profile.display_name or profile.username }}</h1>
+        {% if profile.bio %}
+        <p class="bio">{{ profile.bio }}</p>
+        {% endif %}
+        <div class="links">
+          {% for link in links %}
+          <a class="link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+          {% endfor %}
+        </div>
+      </section>
+      <footer>
+        <span>Built with FBI.Cli</span>
+      </footer>
+    </main>
+  </body>
+  </html>
+
